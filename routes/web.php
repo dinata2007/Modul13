@@ -5,13 +5,12 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
-Route::post('login', [LoginController::class, 'authenticate'])->middleware('throttle:5,1');
 
 Route::redirect('/', '/employees');
 
 Route::middleware('guest')->group(function () {
     Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
-    Route::post('login', [LoginController::class, 'authenticate']);
+    Route::post('login', [LoginController::class, 'authenticate'])->middleware('throttle:5,1');
 });
 
 Route::middleware('auth')->group(function () {
